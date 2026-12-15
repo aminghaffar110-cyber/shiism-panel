@@ -1,1 +1,1 @@
-import './v/8d34ea2/app.js';
+import './v/70f8fb9/app.js';
