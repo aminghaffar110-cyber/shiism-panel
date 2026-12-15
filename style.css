@@ -170,7 +170,7 @@ footer { text-align: center; padding: 20px 16px; color: var(--muted); font-size:
 /* Inside the shiism.org/panel/ page the site's theme styles load too: keep the panel's own font and controls */
 #app { font-family: Vazirmatn, Tahoma, "Segoe UI", sans-serif; }
 #app :where(h1, h2, h3, p, button, input, select, textarea) { font-family: inherit; letter-spacing: normal; }
-#app :where(input, select) { display: inline-block; width: auto; max-width: 100%; margin: 0; }
+#app :where(input:not(.search), select) { display: inline-block; width: auto; max-width: 100%; margin: 0; }
 
 /* New requests (read-only) */
 .req .meta { justify-content: space-between; }
