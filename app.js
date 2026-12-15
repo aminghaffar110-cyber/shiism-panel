@@ -64,7 +64,10 @@ let installPrompt = null;
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); installPrompt = e; render(); });
 const standalone = () => matchMedia('(display-mode: standalone)').matches || navigator.standalone;
 const inAppBrowser = /; wv\)|Telegram|FBAN|FBAV|Instagram|WhatsApp/.test(navigator.userAgent);
-if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
+// the code may be loaded from GitHub Pages into the shiism.org/panel/ page, so files are found next to this script
+const HERE = new URL('.', import.meta.url);
+const sameSite = HERE.origin === location.origin; // a service worker only works from the page's own site
+if (sameSite && 'serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
 
 const $ = sel => document.querySelector(sel);
 const esc = s => String(s).replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
@@ -300,7 +303,7 @@ function render() {
   const houseSelect = isAdmin() && !['overview', 'feedback'].includes(ui.tab);
   $('#app').innerHTML = `
     <header>
-      <h1 class="brand"><span class="app"><img src="img/logo.webp" alt="">${t('title')}</span><span class="place">${
+      <h1 class="brand"><span class="app"><img src="${new URL('img/logo.webp', HERE)}" alt="">${t('title')}</span><span class="place">${
         ['overview', 'feedback'].includes(ui.tab) ? t(TABS[ui.tab][1]) : houseName(ui.house)}</span></h1>
       <div class="controls">
         ${isLive ? `<span class="who">👤 ${esc(who())}</span>` : `<label>${t('viewAs')} <select id="user">${USERS.map(u =>
