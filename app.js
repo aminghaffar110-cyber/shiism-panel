@@ -318,7 +318,7 @@ function viewRequests() {
 const TABS = {
   today: ['📅', 'tabToday', viewToday],
   requests: ['📥', 'tabRequests', viewRequests],
-  daily: ['✅', 'tabDaily', viewDaily],
+  // daily: ['✅', 'tabDaily', viewDaily], // hidden for now (Seyed, 15 Dec 2026); put back to show the daily checklist
   checkout: ['🧹', 'tabCheckout', viewCheckout],
   bookings: ['📝', 'tabBookings', viewBookings],
   reports: ['📋', 'tabReports', viewReports],
