@@ -178,8 +178,10 @@ footer { text-align: center; padding: 20px 16px; color: var(--muted); font-size:
 /* the bot's review screen inside a request card */
 .screen { margin-top: 10px; padding: 10px 12px; border-radius: var(--r-m); background: var(--tint); }
 .screen-text { white-space: pre-wrap; font-size: .88rem; line-height: 1.7; margin-bottom: 8px; }
-.kb { display: flex; gap: 6px; margin-top: 6px; }
-.kb > * { flex: 1 1 0; min-width: 0; text-align: center; }
+.screen { overflow-wrap: anywhere; }
+.kb { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+/* the bot's room rows hold up to 6 buttons: let them wrap on a phone instead of widening the page */
+.kb > * { flex: 1 1 64px; min-width: 0; text-align: center; padding-inline: 6px; }
 .dates-form { display: flex; gap: 8px; margin-top: 8px; }
 .dates-form input { flex: 1; min-width: 0; }
 .screen button.small { color: var(--ink); -webkit-text-fill-color: currentColor; margin-top: 0; }
