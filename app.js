@@ -1,4 +1,4 @@
-import { HOUSES, DAILY_TASKS, CHECKOUT_TASKS, USERS, demoBookings } from './data.js';
+import { HOUSES, DAILY_TASKS, CHECKOUT_TASKS, USERS, demoBookings, demoRequests } from './data.js';
 import { dayView, guests, openCheckouts, progress, canCloseCheckout, dailyKey, localToday, addDays,
   editErrors, roomClashes, reportGroups, nights } from './logic.js';
 import { T, fmtDate, fmtTime } from './i18n.js';
@@ -44,6 +44,7 @@ store.edits ??= {};
 
 const today = localToday();
 const base = isLive ? live.bookings : demoBookings(today);
+const requests = isLive ? (live.requests || []) : demoRequests(today); // waiting for an admin; read-only here
 let all, bookings; // all = with cancelled ones (Bookings screen); bookings = live only
 function applyEdits() {
   all = base.map(b => ({ ...b, ...store.edits[b.code] }));
@@ -75,7 +76,8 @@ const t = k => T[ui.lang][k];
 const houseOf = id => HOUSES.find(h => h.id === id);
 const houseName = id => houseOf(id).name[ui.lang];
 const isAdmin = () => ui.user.role === 'admin';
-const ADMIN_TABS = ['bookings', 'feedback', 'overview'];
+const ADMIN_TABS = ['requests', 'bookings', 'feedback', 'overview'];
+const ALL_HOUSES = ['requests', 'overview', 'feedback']; // tabs that cover every house
 
 function setUser(id) {
   ui.user = USERS.find(u => u.id === id);
@@ -285,8 +287,37 @@ function viewOverview() {
   }).join('')}</div>`;
 }
 
+// time since a request came in, e.g. «۳ ساعت پیش»
+function ago(iso) {
+  const h = (Date.now() - Date.parse(iso)) / 3600000;
+  if (!(h >= 0)) return '';
+  const n = (v, u) => new Intl.NumberFormat(ui.lang === 'fa' ? 'fa-IR' : 'ar-IQ').format(Math.floor(v)) + ' ' + t(u);
+  return h < 1 ? t('justNow') : h < 24 ? n(h, 'hoursAgo') : n(h / 24, 'daysAgo');
+}
+
+function viewRequests() {
+  const kids = r => r.children ? ` · ${r.children} ${t('children')}` : '';
+  return `<p class="note">${t('reqNote')}</p>
+    <section class="card">${requests.map(r => `<div class="row req">
+      <div><b>${esc(r.guest)}</b> <span class="muted">${esc(r.code)}</span>
+        ${r.status === 'in_review' ? `<span class="badge">${t('reqReviewing')}${r.reviewer ? ' · ' + esc(r.reviewer) : ''}</span>`
+          : `<span class="badge bad">${t('reqWaiting')}</span>`}</div>
+      <div class="meta"><span class="room">${houseName(r.house)}</span>
+        <span>${r.entry ? `${fmtDate(r.entry, ui.lang)} ← ${fmtDate(r.exit, ui.lang)} · ${nights(r)} ${t('nights')}` : '–'}</span></div>
+      <div class="meta"><span>${people(r)}${kids(r)}</span>
+        <a class="tel" href="tel:${esc(r.phone)}" dir="ltr">📞 ${esc(r.phone)}</a></div>
+      ${r.held.length ? `<div class="muted">${t('reqHeld')} ${esc(r.held.join('، '))}</div>` : ''}
+      ${r.referrer ? `<div class="muted">${t('reqReferrer')} ${t('ref_' + r.referrer)}</div>` : ''}
+      ${r.repeat ? `<div class="muted">${t('reqRepeat')} ${esc(r.repeat)}</div>` : ''}
+      ${r.notes ? `<div class="muted">📝 ${esc(r.notes)}</div>` : ''}
+      <div class="meta"><span class="muted">${t('reqSince')} ${ago(r.created)}</span>
+        <button class="small" data-act="copy-code" data-code="${esc(r.code)}">${ui.codeCopied === r.code ? t('linkCopied') : t('copyCode')}</button></div>
+    </div>`).join('') || `<p class="muted">${t('reqNone')}</p>`}</section>`;
+}
+
 const TABS = {
   today: ['📅', 'tabToday', viewToday],
+  requests: ['📥', 'tabRequests', viewRequests],
   daily: ['✅', 'tabDaily', viewDaily],
   checkout: ['🧹', 'tabCheckout', viewCheckout],
   bookings: ['📝', 'tabBookings', viewBookings],
@@ -300,11 +331,11 @@ function render() {
   document.title = t('title');
   const tabs = Object.keys(TABS).filter(k => isAdmin() || !ADMIN_TABS.includes(k));
   const openCount = openCheckouts(bookings, store.checkouts, ui.house, today).length;
-  const houseSelect = isAdmin() && !['overview', 'feedback'].includes(ui.tab);
+  const houseSelect = isAdmin() && !ALL_HOUSES.includes(ui.tab);
   $('#app').innerHTML = `
     <header>
       <h1 class="brand"><span class="app"><img src="${new URL('img/logo.webp', HERE)}" alt="">${t('title')}</span><span class="place">${
-        ['overview', 'feedback'].includes(ui.tab) ? t(TABS[ui.tab][1]) : houseName(ui.house)}</span></h1>
+        ALL_HOUSES.includes(ui.tab) ? t(TABS[ui.tab][1]) : houseName(ui.house)}</span></h1>
       <div class="controls">
         ${isLive ? `<span class="who">👤 ${esc(who())}</span>` : `<label>${t('viewAs')} <select id="user">${USERS.map(u =>
           `<option value="${u.id}" ${u.id === ui.user.id ? 'selected' : ''}>${u.name[ui.lang]}</option>`).join('')}</select></label>`}
@@ -316,7 +347,8 @@ function render() {
     </header>
     <nav>${tabs.map(k => `<button class="${ui.tab === k ? 'active' : ''}" data-act="tab" data-tab="${k}">
       <span class="ic">${TABS[k][0]}</span><span class="lb">${t(TABS[k][1])}</span>${
-      k === 'checkout' && openCount ? `<span class="badge bad dot">${openCount}</span>` : ''}</button>`).join('')}</nav>
+      k === 'checkout' && openCount ? `<span class="badge bad dot">${openCount}</span>`
+        : k === 'requests' && requests.length ? `<span class="badge bad dot">${requests.length}</span>` : ''}</button>`).join('')}</nav>
     <main>${TABS[ui.tab][2]()}</main>
     <footer>${isLive
       ? `<p><span class="badge ok">${t('live')}</span> ${t('liveAt')} ${fmtTime(Date.parse(live.generatedAt), ui.lang)}
@@ -430,6 +462,7 @@ document.addEventListener('click', e => {
     ui.copied = true;
   } else if (act === 'reload') { location.reload(); return; }
   else if (act === 'disconnect') { localStorage.removeItem(API_KEY); location.reload(); return; }
+  else if (act === 'copy-code') { navigator.clipboard?.writeText(el.dataset.code); ui.codeCopied = el.dataset.code; }
   else if (act === 'copy-link') { navigator.clipboard?.writeText(ui.made.link); $('#made-link')?.select(); ui.linkCopied = true; }
   else if (act === 'install') { installPrompt?.prompt(); installPrompt = null; }
   else if (act === 'install-later') localStorage.setItem('install-later', '1');
