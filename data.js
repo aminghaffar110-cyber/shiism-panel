@@ -78,7 +78,12 @@ export function demoRequests(today) {
     { code: 'MH-100412', house: 'SH', status: 'pending', guest: NAMES[3], phone: '09120002011', men: 2, women: 2, children: 1, guests: 5,
       entry: addDays(today, 5), exit: addDays(today, 8), created: ago(26), reviewer: '', held: [], referrer: 'waiting', repeat: '', notes: '' },
     { code: 'NJ-100433', house: 'NJ', status: 'in_review', guest: NAMES[6], phone: '09120002012', men: 3, women: 0, children: 0, guests: 3,
-      entry: addDays(today, 9), exit: addDays(today, 12), created: ago(9), reviewer: 'ادمین نمونه', held: ['112'], referrer: 'approved', repeat: '', notes: '' },
+      entry: addDays(today, 9), exit: addDays(today, 12), created: ago(9), reviewer: 'ادمین نمونه', held: ['112'], referrer: 'approved', repeat: '', notes: '',
+      // sample of the bot's private review screen (live: saved by the bot for the admin holding the request)
+      mine: true, screen: { t: '🔎 بررسی درخواست NJ-100433\n🕌 نجف اشرف · ۳ نفر\n📅 تاریخ: ۱۴۰۵/۱۰/۰۳ تا ۱۴۰۵/۱۰/۰۶\n🏨 بیت المهدی\n\n👇 اتاق‌ها را انتخاب کنید:',
+        b: [[['✅ 112', 'rm_NJ-100433_12', ''], ['▫️ 113', 'rm_NJ-100433_13', ''], ['❌ 114', 'rmx_NJ-100433_t', '']],
+            [['✏️ تغییر تاریخ', 'dq_NJ-100433', ''], ['📅 تأیید تاریخ', 'dc_NJ-100433', '']],
+            [['✅ تأیید', 'ap_NJ-100433', ''], ['❌ رد', 'rj_NJ-100433', '']]] }, note: null },
     { code: 'KB-100451', house: 'KA', status: 'pending', guest: NAMES[1], phone: '09120002013', men: 1, women: 2, children: 2, guests: 5,
       entry: addDays(today, 14), exit: addDays(today, 17), created: ago(3), reviewer: '', held: [], referrer: '', repeat: 'KB-100117',
       notes: 'یکی از همراهان ویلچر دارد' },
