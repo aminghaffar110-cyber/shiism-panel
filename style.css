@@ -182,3 +182,6 @@ footer { text-align: center; padding: 20px 16px; color: var(--muted); font-size:
 .kb > * { flex: 1 1 0; min-width: 0; text-align: center; }
 .dates-form { display: flex; gap: 8px; margin-top: 8px; }
 .dates-form input { flex: 1; min-width: 0; }
+.screen button.small { color: var(--ink); -webkit-text-fill-color: currentColor; margin-top: 0; }
+.screen button.small:disabled { opacity: .55; }
+.dates-form button.primary { background: var(--lapis); color: #fff; -webkit-text-fill-color: #fff; border: 0; margin-top: 0; }
