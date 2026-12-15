@@ -166,3 +166,8 @@ footer { text-align: center; padding: 20px 16px; color: var(--muted); font-size:
 .made input { width: 100%; padding: 8px 10px; border: 1px solid var(--line); border-radius: var(--r-s); font-size: .8rem; background: var(--ground); }
 .editform input:not([type=checkbox]) { min-height: 40px; padding: 6px 10px; border: 1px solid var(--line); border-radius: var(--r-s); background: var(--surface); }
 .editform select { min-height: 40px; }
+
+/* Inside the shiism.org/panel/ page the site's theme styles load too: keep the panel's own font and controls */
+#app { font-family: Vazirmatn, Tahoma, "Segoe UI", sans-serif; }
+#app :where(h1, h2, h3, p, button, input, select, textarea) { font-family: inherit; letter-spacing: normal; }
+#app :where(input, select) { display: inline-block; width: auto; max-width: 100%; margin: 0; }
