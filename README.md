@@ -1,2 +1,3 @@
-# shiism-panel
-Published page of the Shiism pilgrim-house manager panel (code only, no data)
+# Shiism manager panel (published page)
+
+Built from the private repository shiism-manager-panel by scripts/publish_site.sh. Do not edit here.

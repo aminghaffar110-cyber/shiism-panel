@@ -1,0 +1,168 @@
+/* Look A: shiism.org's own colours and tile pattern (img/tile.jpg, img/logo.webp from the site). */
+@font-face {
+  font-family: Vazirmatn; src: url(fonts/Vazirmatn.woff2) format("woff2");
+  font-weight: 100 900; font-display: swap;
+}
+:root {
+  --ground: #f3eada; --surface: #fff; --ink: #1d2b30; --muted: #6a6355; --line: #e6d9bd;
+  --lapis: #005f73; --lapis-deep: #004a5a; --faience: #00897a; --gold: #b48a32; --slate: #8a8f98;
+  --bad: #cc3366; --tint: #e5f0f2;
+  --r-s: 8px; --r-m: 14px;
+  font-family: Vazirmatn, Tahoma, "Segoe UI", sans-serif;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--ground); color: var(--ink); line-height: 1.65; font-size: 15px; }
+select, input, textarea, button { font: inherit; color: inherit; }
+button { cursor: pointer; }
+:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+a { color: var(--lapis); }
+[hidden] { display: none !important; }
+
+/* Header: the site's beige tile pattern with teal text. */
+header { color: var(--lapis); padding: 16px 20px 14px; background: url(img/tile.jpg) center / 180px, #e9d8a6;
+  border-bottom: 1px solid var(--line); }
+.brand { display: flex; flex-direction: column; margin: 0 0 10px; font-size: 1rem; font-weight: 400; }
+.brand .app { font-size: .8rem; color: #5d5440; display: flex; align-items: center; gap: 8px; }
+.brand .app img { width: 30px; height: 30px; }
+.brand .place { font-size: 1.45rem; font-weight: 800; line-height: 1.3; }
+.controls { display: flex; gap: 8px 14px; flex-wrap: wrap; align-items: center; font-size: .85rem; }
+.controls label { display: flex; gap: 6px; align-items: center; opacity: .92; }
+.controls select, header button {
+  min-height: 36px; border-radius: var(--r-s); border: 1px solid #d8c592;
+  background: rgba(255,255,255,.75); color: var(--lapis); padding: 4px 10px;
+}
+.controls option { color: var(--ink); }
+
+/* Tabs */
+nav { display: flex; gap: 2px; padding: 0 16px; overflow-x: auto; background: var(--surface);
+  border-bottom: 1px solid var(--line); position: sticky; top: 0; z-index: 2; }
+nav button { position: relative; background: none; border: 0; border-bottom: 3px solid transparent;
+  color: var(--muted); padding: 12px 12px 9px; white-space: nowrap; }
+nav button:hover { color: var(--ink); }
+nav button.active { color: var(--lapis); border-bottom-color: var(--lapis); font-weight: 700; }
+nav .ic { margin-inline-end: 6px; }
+
+main { padding: 18px 16px; max-width: 880px; margin: 0 auto; }
+
+/* Sections */
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-m);
+  padding: 14px 16px; margin-bottom: 14px; }
+h3 { font-size: 1.02rem; margin: 0 0 6px; display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+h4 { margin: 16px 0 2px; font-size: .92rem; color: var(--lapis); }
+/* The stripe says which list this is: gold arrivals, slate departures, turquoise staying. */
+.sec-arrive { border-inline-start: 5px solid var(--gold); }
+.sec-leave { border-inline-start: 5px solid var(--slate); }
+.sec-stay { border-inline-start: 5px solid var(--faience); }
+
+.row { padding: 10px 0; border-top: 1px solid var(--line); display: grid; gap: 2px; }
+h3 + .row, .card > .row:first-child { border-top: 0; }
+.row b { font-weight: 700; }
+.meta { display: flex; flex-wrap: wrap; gap: 4px 10px; align-items: center; color: var(--muted); font-size: .88rem; }
+.room { background: var(--tint); color: var(--lapis); border-radius: 6px; padding: 0 8px; font-weight: 700; }
+.tel { margin-inline-start: auto; display: inline-flex; align-items: center; min-height: 36px; padding: 0 12px;
+  border: 1px solid var(--line); border-radius: 999px; text-decoration: none; color: var(--lapis); font-size: .85rem; }
+.tel:hover { border-color: var(--lapis); }
+.muted { color: var(--muted); font-size: .88rem; }
+
+.badge { background: var(--ground); color: var(--muted); border-radius: 999px; padding: 0 9px;
+  font-size: .78rem; font-weight: 500; }
+.badge.ok { background: var(--faience); color: #fff; }
+.badge.bad { background: var(--bad); color: #fff; }
+
+/* Date bar */
+.datebar { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin-bottom: 14px; }
+.datebar button { width: 44px; height: 44px; border-radius: var(--r-s); border: 1px solid var(--line);
+  background: var(--surface); font-size: 1.2rem; }
+.datebar input { height: 44px; }
+.datebar span { font-weight: 700; color: var(--lapis); }
+select, input[type=date], input[type=number], input[type=search], input[type=password], textarea {
+  padding: 6px 10px; border-radius: var(--r-s); border: 1px solid var(--line); background: var(--surface); }
+
+/* Checklists */
+.tick { display: flex; flex-wrap: wrap; gap: 4px 12px; align-items: center; min-height: 52px;
+  padding: 10px 2px; border-top: 1px solid var(--line); cursor: pointer; }
+.tick input { width: 24px; height: 24px; accent-color: var(--faience); margin: 0; }
+.tick small { flex-basis: 100%; padding-inline-start: 36px; }
+.tick.on span { color: var(--muted); text-decoration: line-through; text-decoration-color: var(--faience); }
+.fb { border-top: 1px solid var(--line); padding-top: 10px; display: grid; gap: 8px; }
+.stars { display: inline-flex; direction: ltr; }
+.star { background: none; border: 0; font-size: 1.7rem; color: var(--line); padding: 0 3px; min-width: 40px; min-height: 44px; }
+.star.on { color: var(--gold); }
+textarea { width: 100%; min-height: 64px; }
+
+/* Buttons: one primary, one quiet, one danger */
+button.primary { margin-top: 10px; background: var(--lapis); color: #fff; border: 0; border-radius: var(--r-s);
+  min-height: 44px; padding: 8px 18px; font-weight: 700; transition: background .15s, transform .1s; }
+button.primary:hover { background: var(--lapis-deep); }
+button.primary:active { transform: translateY(1px); }
+button.primary:disabled { opacity: .4; cursor: not-allowed; }
+button.small, .actions button, footer button { min-height: 40px; border: 1px solid var(--line); background: var(--surface);
+  border-radius: var(--r-s); padding: 4px 14px; }
+button.small { margin-top: 6px; justify-self: start; }
+.actions { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+.actions button.primary { margin-top: 0; border: 0; background: var(--lapis); }
+.actions .danger { margin-inline-start: auto; color: var(--bad); border-color: var(--bad); }
+.err { color: var(--bad); margin: 0; }
+
+/* Overview */
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; }
+.house { cursor: pointer; transition: border-color .15s, transform .15s; }
+.house:hover { border-color: var(--lapis); transform: translateY(-2px); }
+.house h3 { color: var(--lapis); font-size: 1.1rem; }
+.kv { display: flex; justify-content: space-between; padding: 5px 0; font-size: .92rem; border-top: 1px dashed var(--line); }
+.okc { color: var(--faience); }
+.badc { color: var(--bad); }
+
+/* Bookings and reports */
+.search { width: 100%; min-height: 46px; padding: 10px 14px; border: 1px solid var(--line); border-radius: var(--r-m);
+  margin-bottom: 14px; background: var(--surface); }
+.editform { margin-top: 8px; padding: 12px; background: var(--ground); border-radius: var(--r-s); display: grid; gap: 10px; }
+.two { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.two label { display: grid; gap: 4px; font-size: .9rem; }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.chip { border: 1px solid var(--line); background: var(--surface); border-radius: 999px; min-height: 40px;
+  padding: 4px 12px; display: inline-flex; gap: 6px; align-items: center; cursor: pointer; }
+.chip:has(input:checked) { border-color: var(--lapis); background: var(--tint); color: var(--lapis); font-weight: 700; }
+.chip.taken { color: var(--bad); text-decoration: line-through; }
+.seg { display: flex; gap: 4px; margin-bottom: 14px; padding: 4px; background: var(--surface);
+  border: 1px solid var(--line); border-radius: var(--r-m); }
+.seg button { flex: 1; min-height: 40px; border: 0; background: none; border-radius: 10px; color: var(--muted); }
+.seg button.active { background: var(--lapis); color: #fff; font-weight: 700; }
+.total { font-weight: 700; border-top: 2px solid var(--ink); padding-top: 8px; }
+.note { background: #fbf3e1; border: 1px solid #ecd9a8; border-radius: var(--r-s); padding: 10px 12px; font-size: .88rem; }
+
+footer { text-align: center; padding: 20px 16px; color: var(--muted); font-size: .85rem; }
+.connect { display: flex; gap: 6px; justify-content: center; margin: 8px 0; flex-wrap: wrap; }
+
+/* Phones: tabs become a bottom bar, as in a native app. */
+@media (max-width: 700px) {
+  header { padding: 12px 14px 12px; }
+  .brand { margin-bottom: 8px; }
+  .brand .place { font-size: 1.25rem; }
+  .controls { gap: 6px 10px; font-size: .8rem; }
+  main { padding: 12px 10px 96px; }
+  nav { position: fixed; bottom: 0; top: auto; left: 0; right: 0; padding: 4px 4px calc(4px + env(safe-area-inset-bottom));
+    border-top: 1px solid var(--line); border-bottom: 0; gap: 0; box-shadow: 0 -4px 16px rgba(23,34,53,.07); }
+  nav button { flex: 1 1 0; min-width: 0; min-height: 54px; display: flex; flex-direction: column; align-items: center;
+    justify-content: center; gap: 2px; border: 0; border-radius: 12px; padding: 4px 1px; font-size: .64rem;
+    white-space: normal; line-height: 1.15; text-align: center; }
+  nav button.active { background: var(--tint); }
+  nav .ic { font-size: 1.25rem; margin: 0; line-height: 1.1; }
+  nav .dot { position: absolute; top: 2px; inset-inline-end: 4px; font-size: .62rem; padding: 0 5px; }
+  .card { padding: 12px 14px; }
+  .datebar span { flex-basis: 100%; }
+  .datebar input { flex: 1; }
+  footer { padding-bottom: 96px; }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+.grid .card { margin: 0; }
+/* Header and tabs line up with the 880px content column on wide screens. */
+@media (min-width: 701px) { header, nav { padding-inline: max(16px, calc((100% - 880px) / 2 + 16px)); } nav { padding-inline: max(4px, calc((100% - 880px) / 2 + 4px)); } }
+.who { font-weight: 700; }
+.install { border-inline-start: 5px solid var(--lapis); }
+.install .small { margin-inline-start: 8px; }
+.made { margin-top: 12px; display: grid; gap: 8px; }
+.made p { margin: 0; }
+.made input { width: 100%; padding: 8px 10px; border: 1px solid var(--line); border-radius: var(--r-s); font-size: .8rem; background: var(--ground); }
+.editform input:not([type=checkbox]) { min-height: 40px; padding: 6px 10px; border: 1px solid var(--line); border-radius: var(--r-s); background: var(--surface); }
+.editform select { min-height: 40px; }
