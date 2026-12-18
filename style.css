@@ -178,7 +178,8 @@ footer { text-align: center; padding: 20px 16px; color: var(--muted); font-size:
 /* the bot's review screen inside a request card */
 .screen { margin-top: 10px; padding: 10px 12px; border-radius: var(--r-m); background: var(--tint); }
 .chat-form { display: flex; gap: 8px; margin-top: 10px; }
-.chat-form input { flex: 1; min-width: 0; }
+.chat-form textarea { flex: 1; min-width: 0; min-height: 48px; } /* several lines: the bot reads guest details line by line */
+.kb.quick > * { white-space: normal; line-height: 1.3; }
 .screen-text { white-space: pre-wrap; font-size: .88rem; line-height: 1.7; margin-bottom: 8px; }
 .screen { overflow-wrap: anywhere; }
 .kb { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
