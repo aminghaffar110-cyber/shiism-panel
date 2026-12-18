@@ -177,6 +177,8 @@ footer { text-align: center; padding: 20px 16px; color: var(--muted); font-size:
 
 /* the bot's review screen inside a request card */
 .screen { margin-top: 10px; padding: 10px 12px; border-radius: var(--r-m); background: var(--tint); }
+.chat-form { display: flex; gap: 8px; margin-top: 10px; }
+.chat-form input { flex: 1; min-width: 0; }
 .screen-text { white-space: pre-wrap; font-size: .88rem; line-height: 1.7; margin-bottom: 8px; }
 .screen { overflow-wrap: anywhere; }
 .kb { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
@@ -186,7 +188,7 @@ footer { text-align: center; padding: 20px 16px; color: var(--muted); font-size:
 .dates-form input { flex: 1; min-width: 0; }
 .screen button.small { color: var(--ink); -webkit-text-fill-color: currentColor; margin-top: 0; }
 .screen button.small:disabled { opacity: .55; }
-.dates-form button.primary { background: var(--lapis); color: #fff; -webkit-text-fill-color: #fff; border: 0; margin-top: 0; }
+.dates-form button.primary, .chat-form button.primary { background: var(--lapis); color: #fff; -webkit-text-fill-color: #fff; border: 0; margin-top: 0; }
 .bad-note { color: var(--bad); font-weight: 600; }
 /* iPhone zooms the page into any text box under 16px and a home-screen app keeps that zoom (page cut off on the right) */
 @media (pointer: coarse) { select, textarea, input:not([type=checkbox]):not([type=radio]) { font-size: 16px !important; } }
