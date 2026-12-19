@@ -74,6 +74,10 @@ h3 + .row, .card > .row:first-child { border-top: 0; }
 .datebar button { width: 44px; height: 44px; border-radius: var(--r-s); border: 1px solid var(--line);
   background: var(--surface); font-size: 1.2rem; }
 .datebar input { height: 44px; }
+.jdate { display: flex; gap: 4px; }
+.jdate select { height: 44px; min-width: 0; }
+.jdate select[data-part="m"] { flex: 1; }
+.two:has(.jdate) { grid-template-columns: 1fr; } /* two Iranian pickers do not fit side by side on a phone */
 .datebar span { font-weight: 700; color: var(--lapis); }
 select, input[type=date], input[type=number], input[type=search], input[type=password], textarea {
   padding: 6px 10px; border-radius: var(--r-s); border: 1px solid var(--line); background: var(--surface); }

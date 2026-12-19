@@ -8,6 +8,21 @@ export function addDays(iso, days) {
   return d.toISOString().slice(0, 10);
 }
 
+// Solar Hijri (Iranian) date of an ISO day: [year, month, day]
+export function jParts(iso) {
+  const p = Object.fromEntries(new Intl.DateTimeFormat('en-u-ca-persian-nu-latn', { year: 'numeric', month: 'numeric', day: 'numeric', timeZone: 'UTC' })
+    .formatToParts(new Date(iso + 'T12:00:00Z')).map(x => [x.type, parseInt(x.value, 10)]));
+  return [p.year, p.month, p.day];
+}
+
+// ISO day of a Solar Hijri date: guess from 1 Farvardin, then step until the Iranian date matches
+export function isoFromJalali(y, m, d) {
+  const n = (y, m, d) => y * 366 + (m <= 6 ? (m - 1) * 31 : 186 + (m - 7) * 30) + d; // only to compare dates a few days apart
+  let iso = addDays(`${y + 621}-03-21`, n(y, m, d) - n(y, 1, 1));
+  for (let i = 0; i < 4; i++) { const diff = n(y, m, d) - n(...jParts(iso)); if (!diff) break; iso = addDays(iso, diff); }
+  return iso; // a day past the month's end (31 Mehr) becomes the next month's first
+}
+
 export function localToday(now = new Date()) {
   return new Date(now.getTime() - now.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
 }
