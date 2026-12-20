@@ -81,16 +81,6 @@ export function editErrors(bookings, b, entry, exit, rooms) {
   return out;
 }
 
-// Live bookings of the house arriving in [from, to], grouped by entry date, as in the bot's /status.
-export function reportGroups(bookings, house, from, to) {
-  const groups = new Map();
-  bookings
-    .filter(b => b.house === house && !b.cancelled && b.entry >= from && b.entry <= to)
-    .sort((a, z) => a.entry.localeCompare(z.entry) || a.code.localeCompare(z.code))
-    .forEach(b => groups.set(b.entry, [...(groups.get(b.entry) || []), b]));
-  return [...groups].map(([date, list]) => ({ date, list }));
-}
-
 export function nights(b) {
   return Math.round((Date.parse(b.exit) - Date.parse(b.entry)) / 86400000);
 }
