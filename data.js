@@ -85,7 +85,7 @@ export function demoRequests(today) {
             [['✏️ تغییر تاریخ', 'dq_NJ-100433', ''], ['📅 تأیید تاریخ', 'dc_NJ-100433', '']],
             [['✅ تأیید', 'ap_NJ-100433', ''], ['❌ رد', 'rj_NJ-100433', '']]] }, note: null },
     { code: 'KB-100451', house: 'KA', status: 'pending', guest: NAMES[1], phone: '09120002013', men: 1, women: 2, children: 2, guests: 5,
-      entry: addDays(today, 14), exit: addDays(today, 17), created: ago(3), reviewer: '', held: [], referrer: '', repeat: 'KB-100117',
+      entry: addDays(today, 14), exit: addDays(today, 17), created: ago(3), reviewer: '', held: [], referrer: 'returning', repeat: 'KB-100117',
       notes: 'یکی از همراهان ویلچر دارد' },
     { code: 'KZ-100470', house: 'KZ', status: 'pending', guest: NAMES[8], phone: '09120002014', men: 2, women: 1, children: 0, guests: 3,
       entry: addDays(today, 20), exit: addDays(today, 22), created: ago(0.5), reviewer: '', held: [], referrer: 'sent', repeat: '', notes: '' },
