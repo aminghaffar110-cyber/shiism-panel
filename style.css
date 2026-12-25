@@ -179,6 +179,8 @@ footer { text-align: center; padding: 20px 16px; color: var(--muted); font-size:
 /* New requests (read-only) */
 .req .meta { justify-content: space-between; }
 
+summary { cursor: pointer; padding: 10px 0; font-weight: 700; } /* new block form on the today tab */
+
 /* the bot's review screen inside a request card */
 .screen { margin-top: 10px; padding: 10px 12px; border-radius: var(--r-m); background: var(--tint); }
 .chat-form { display: flex; gap: 8px; margin-top: 10px; }
