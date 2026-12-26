@@ -84,3 +84,13 @@ export function editErrors(bookings, b, entry, exit, rooms) {
 export function nights(b) {
   return Math.round((Date.parse(b.exit) - Date.parse(b.entry)) / 86400000);
 }
+
+// The bot's line for a new end date of a block (bot repo, tools/room-block): /block edit CITY ROOM-IDS FROM OLD_END NEW_END,
+// «-» = no end. `end` '' = no end. { error } names the text to show.
+export function blockEndLine(block, ids, end, today) {
+  const j = iso => iso ? jParts(iso).map((n, i) => String(n).padStart(i ? 2 : 4, '0')).join('/') : '-';
+  if (end === block.to) return { error: 'blockSame' };
+  if (end && end <= block.from) return { error: 'blockOrder' };
+  if (end && end <= today) return { error: 'blockEndPast' };
+  return { text: ['/block edit', block.house, ...ids, j(block.from), j(block.to), j(end)].join(' ') };
+}
