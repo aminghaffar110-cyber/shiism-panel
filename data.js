@@ -91,3 +91,9 @@ export function demoRequests(today) {
       entry: addDays(today, 20), exit: addDays(today, 22), created: ago(0.5), reviewer: '', held: [], referrer: 'sent', repeat: '', notes: '' },
   ];
 }
+
+// An invented date-change request, for the demo "New requests" tab.
+export function demoDateRequests(today) {
+  return [{ code: 'KB-100388', house: 'KA', rooms: ['101'], guest: NAMES[2], phone: '09120002015', entry: addDays(today, 4), exit: addDays(today, 6),
+    newEntry: addDays(today, 3), newExit: addDays(today, 7), at: new Date(Date.now() - 2 * 3600000).toISOString(), ok: '', no: '' }];
+}
