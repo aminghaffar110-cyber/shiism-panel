@@ -38,7 +38,8 @@ p { margin: 0; }
   background: var(--scene), url(img/tile.jpg) top / 180px; background-blend-mode: multiply;
   -webkit-mask-image: linear-gradient(#000 60%, transparent); mask-image: linear-gradient(#000 60%, transparent); }
 .shell { display: grid; grid-template-columns: 224px minmax(0, 1fr); max-width: 1200px; margin: auto; }
-.page { padding: 24px 32px 40px; }
+/* not "page": WordPress gives that class to <body> on shiism.org */
+.panel-page { padding: 24px 32px 40px; }
 header { display: flex; align-items: center; gap: 8px 16px; flex-wrap: wrap; margin-bottom: 24px; }
 .logo { width: 48px; height: 48px; padding: 4px; border-radius: 16px; background: #fff; }
 .brand { display: grid; margin-inline-end: auto; font-size: 14px; line-height: 1.6; color: var(--soft); }
@@ -133,7 +134,7 @@ main > .note { margin: 0 0 16px; background: var(--panel); }
 #app .card input:not([type=checkbox]), #app .card select, #app .card textarea { width: 100%; }
 /* Iranian date: day, month and year in one field */
 .jdate { display: grid; grid-template-columns: minmax(46px, 2fr) 3.2fr 2.5fr; gap: 4px; min-width: 0; }
-#app .jdate select { width: 100%; min-width: 0; padding-inline: 12px 26px; background-size: 16px; background-position: left 6px center; }
+#app .jdate select { width: 100%; min-width: 0; padding-inline: 10px 24px; background-size: 16px; background-position: left 6px center; }
 .datebar { display: flex; gap: 8px; align-items: center; }
 .datebar .jdate, .datebar input { flex: 1; min-width: 0; }
 label { color: var(--soft); font-size: 14px; font-weight: 600; }
@@ -203,7 +204,7 @@ footer p { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
 
 @media (max-width: 760px) {
   .shell { display: block; }
-  .page { padding: calc(env(safe-area-inset-top) + 16px) var(--edge) calc(env(safe-area-inset-bottom) + 112px); }
+  .panel-page { padding: calc(env(safe-area-inset-top) + 16px) var(--edge) calc(env(safe-area-inset-bottom) + 112px); }
   .scene.tiles::before { height: 440px; }
   .menu { position: fixed; z-index: 2; inset: auto 0 0; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 0; padding: 8px 8px calc(env(safe-area-inset-bottom) + 8px);
     border-top: 1px solid var(--line); background: var(--bar); -webkit-backdrop-filter: blur(20px); backdrop-filter: blur(20px); }
