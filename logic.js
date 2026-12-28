@@ -81,6 +81,12 @@ export function editErrors(bookings, b, entry, exit, rooms) {
   return out;
 }
 
+// Stays that began 1-3 days ago and nobody has said yet if the pilgrim came: the days the bot asks too.
+export function arrivalChecks(bookings, house, today) {
+  return bookings.filter(b => b.house === house && !b.arrival && b.entry >= addDays(today, -3) && b.entry < today)
+    .sort((a, z) => a.entry.localeCompare(z.entry));
+}
+
 export function nights(b) {
   return Math.round((Date.parse(b.exit) - Date.parse(b.entry)) / 86400000);
 }
