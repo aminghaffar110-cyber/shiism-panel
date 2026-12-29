@@ -8,7 +8,7 @@
   color-scheme: light;
   --night: #f3eada; --panel: #fff; --field: #f1ece0; --ink: #14292f; --soft: #5a5f58; --line: rgb(80 70 40 / .18);
   --teal: #005f73; --on-teal: #fff; --lamp: #80560a; --on-lamp: #fff; --bad: #b3234f; --bad-bg: #fbe9ee;
-  --glass: rgb(255 255 255 / .72); --shine: #fff; --shadow: rgb(90 70 20 / .12); --bar: rgb(255 253 248 / .95);
+  --glass: rgb(255 255 255 / .72); --shine: #fff; --shadow: rgb(90 70 20 / .12); --bar: rgb(255 253 248);
   --scene: linear-gradient(#f3e6c8, #f3eada);
   --arrive: #b48a32; --leave: #8a8f98; --stay: #00897a;
   --edge: 24px;
@@ -153,6 +153,7 @@ input[type=checkbox] { width: 22px; height: 22px; margin: 0; accent-color: var(-
 summary { display: flex; align-items: center; gap: 8px; min-height: 48px; color: var(--teal); font-size: 17px; font-weight: 600; cursor: pointer; list-style: none; }
 summary::-webkit-details-marker { display: none; }
 summary .chev { margin-inline-start: auto; }
+.pilgrim-form { margin-top: 8px; }
 [open] > summary .chev { transform: rotate(180deg); }
 /* a card that opens: the summary is dark text, only the arrow is a colour */
 .opens > summary { color: var(--ink); }
@@ -207,7 +208,7 @@ footer p { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
   .panel-page { padding: calc(env(safe-area-inset-top) + 16px) var(--edge) calc(env(safe-area-inset-bottom) + 112px); }
   .scene.tiles::before { height: 440px; }
   .menu { position: fixed; z-index: 2; inset: auto 0 0; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 0; padding: 8px 8px calc(env(safe-area-inset-bottom) + 8px);
-    border-top: 1px solid var(--line); background: var(--bar); -webkit-backdrop-filter: blur(20px); backdrop-filter: blur(20px); }
+    border-top: 1px solid var(--line); background: var(--bar); } /* solid, no blur behind it: a blur is heavy while scrolling on cheap phones */
   #app .menu button { flex-direction: column; justify-content: center; gap: 2px; min-width: 0; min-height: 56px; padding: 6px 2px; border-radius: 16px; font-size: 12px; }
   #app .menu .more-button { display: inline-flex; }
   .menu .count { position: absolute; top: 2px; inset-inline-start: calc(50% + 8px); min-width: 18px; padding: 0 4px; font-size: 12px; line-height: 18px; }
